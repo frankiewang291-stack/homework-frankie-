@@ -20,30 +20,60 @@ public class Q1 {
     // ------------------------------------------------------------------
     // (a) 4 marks - linear search, only the books currently in the catalogue
     // ------------------------------------------------------------------
-    public static int findTitle(String title) {
-        // TODO
+          public static int findTitle(String title) {
+        for(int i = 0;i<count;i++) {
+        	if(titles[i].equals(title))
+        		return i;
+        }
         return -1;
     }
 
     // ------------------------------------------------------------------
     // (b) 6 marks - insert at position, shift the later books right
     // ------------------------------------------------------------------
-    public static void insertTitle(int position, String title) {
-        // TODO
+         public static void insertTitle(int position, String title) {
+        if(count == titles.length)
+        	return;
+        if (position<0 || position > count)
+        	return;
+        for (int i = count;i>position;i--) {
+        	titles[i]=titles[i-1];
+        	copies [i]=copies[i-1];
+        }
+        titles[position]=title;
+        copies[position]=0;
+        count = count +1; 
+    
     }
 
     // ------------------------------------------------------------------
     // (c) 6 marks - remove at position, shift the later books left
     // ------------------------------------------------------------------
-    public static void removeTitle(int position) {
-        // TODO
+    
+         public static void removeTitle(int position) {
+        if (count==titles.lenth)
+        	return;
+        if (position<0 || position > count)
+        	return;
+        for(int i = position;i<count-1;i++);
+        titles[i]=titles[i+1];
+        copies [i]=copies[i+1];
+    }
+    copies[count]=0;
+    titles[count]=0;
+    count = count -1;
+    
+    
     }
 
     // ------------------------------------------------------------------
     // (d) 4 marks - find a book by title and remove it
-    // ------------------------------------------------------------------
-    public static void removeByTitle(String title) {
-        // TODO
+    // -----------------------------------------------------------------
+         public static void removeByTitle(String title) {
+        int position =findTitle(title);
+        is( position!=1)
+        removeTitle(position);
+
     }
 
     // ------------------------------------------------------------------
